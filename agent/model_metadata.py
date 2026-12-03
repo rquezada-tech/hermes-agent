@@ -353,7 +353,7 @@ DEFAULT_CONTEXT_LENGTHS = {
     "grok-4.7": 500000, "grok-4.6": 500000, "grok-4.5": 500000, "grok-4.3": 1000000, "grok-4": 256000,
     "grok-3": 131072, "grok-2": 131072, "grok": 131072,
     # Kimi — K3 is 1 Mi (matches the endpoint-scoped override); older Kimi 256K.
-    "kimi-k3": 1_048_576, "kimi": 262144,
+    "kimi-k3": 1_048_576, "kimi-k3.1-pro": 1_048_576, "kimi-k3.1-pro-highspeed": 1_048_576, "kimi": 262144,
     # Upstage Solar — /v1/models returns no context_length. Later generations and new lineups
     # default to 512K (Upstage /v1/solar/models max_model_len, 2026-09).
     "solar-open2": 262144, "solar-pro3": 131072, "solar-pro2": 65536, "solar-mini": 32768, "solar-": 524288,
@@ -1518,10 +1518,9 @@ _PRE_CATALOG_STALE_KEYS = frozenset({
     "grok-4.3", "grok-4.6", "grok-4.7",  # 1M / 500K / 500K; "grok-4" catch-all persisted 256,000
     "grok-4-fast", "grok-4.20", "claude-haiku-5", "gpt-5.6",  # 2M / 1M: 256K fallback; 1M / 1.05M: "claude" / "gpt-5" catch-alls
     "qwen3.6-plus",  # 1M; "qwen" catch-all persisted 131,072
-    # V4 / V4.1 Flash: 1M. Pre-entry builds matched the family catch-all and persisted 128K.
+    # 1M series: V4/Flash (catch-all 128K), K3.1 Pro ("kimi" 262,144).
     "deepseek-flash", "deepseek-v4.1-flash", "deepseek-v4-flash", "deepseek-v4-pro",
-    "deepseek-chat", "deepseek-reasoner",
-})
+    "deepseek-chat", "deepseek-reasoner", "kimi-k3.1-pro", "kimi-k3.1-pro-highspeed"})
 
 
 def _stale_pre_catalog_cache_entry(model: str, cached: int) -> bool:
